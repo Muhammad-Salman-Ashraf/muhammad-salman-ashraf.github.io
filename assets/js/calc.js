@@ -114,3 +114,57 @@ const CALC = {
     if (inv) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
   }
 };
+
+/* ---- added tools ---- */
+/* Flexural design of a singly reinforced rectangular beam, ACI 318 (SI units).
+   b, d in mm; fc, fy in MPa; Mu in kN.m. Returns the required and minimum steel areas in mm2. */
+CALC.rcDesign = function ({ b, d, fc, fy, Mu }) {
+  const Rn = Mu * 1e6 / (0.9 * b * d * d), k = 1 - 2 * Rn / (0.85 * fc);
+  const AsMin = Math.max(0.25 * Math.sqrt(fc) / fy, 1.4 / fy) * b * d;
+  if (k <= 0) return { ok: false, Rn, AsMin };
+  const rho = 0.85 * fc / fy * (1 - Math.sqrt(k));
+  return { ok: true, Rn, rho, AsReq: rho * b * d, AsMin, As: Math.max(rho * b * d, AsMin) };
+};
+/* Capacity of the section with a given steel area As (mm2). */
+CALC.rcCheck = function ({ b, d, fc, fy, As }) {
+  const beta1 = fc <= 28 ? 0.85 : Math.max(0.65, 0.85 - 0.05 * (fc - 28) / 7);
+  const a = As * fy / (0.85 * fc * b), c = a / beta1, et = 0.003 * (d - c) / c, ety = fy / 200000;
+  const phi = et >= 0.005 ? 0.9 : et <= ety ? 0.65 : 0.65 + 0.25 * (et - ety) / (0.005 - ety);
+  const Mn = As * fy * (d - a / 2) / 1e6;
+  return { beta1, a, c, et, ety, phi, Mn, phiMn: phi * Mn };
+};
+/* Single-degree-of-freedom oscillator. m in tonnes, k in kN/mm, zeta as a fraction. */
+CALC.sdof = function ({ m, k, zeta }) {
+  const wn = Math.sqrt(1000 * k / m), wd = wn * Math.sqrt(Math.max(0, 1 - zeta * zeta));
+  return { wn, wd, fn: wn / (2 * Math.PI), T: 2 * Math.PI / wn, delta: zeta < 1 ? 2 * Math.PI * zeta / Math.sqrt(1 - zeta * zeta) : Infinity,
+    half: zeta > 0 && zeta < 1 ? Math.log(2) / (2 * Math.PI * zeta / Math.sqrt(1 - zeta * zeta)) : Infinity };
+};
+CALC.daf = (r, zeta) => 1 / Math.sqrt((1 - r * r) ** 2 + (2 * zeta * r) ** 2);
+/* Plane truss by the direct stiffness method. type: "pratt", "howe" or "warren"; n panels (even); span L, height H;
+   P at every interior bottom joint (load "all") or one P at midspan (load "mid"). Member force is positive in tension. */
+CALC.trussFE = function ({ type, n, L, H, P, load }) {
+  const p = L / n, nodes = [], mem = [], B = i => i, add = (i, j, kind) => mem.push({ i, j, kind });
+  for (let i = 0; i <= n; i++) nodes.push([i * p, 0]);
+  let T;
+  if (type === "warren") {
+    T = i => n + 1 + i; for (let i = 0; i < n; i++) nodes.push([(i + .5) * p, H]);
+    for (let i = 0; i < n; i++) { add(B(i), B(i + 1), "bottom"); add(B(i), T(i), "web"); add(T(i), B(i + 1), "web"); if (i < n - 1) add(T(i), T(i + 1), "top"); }
+  } else {
+    T = i => n + i; for (let i = 1; i < n; i++) nodes.push([i * p, H]);
+    for (let i = 0; i < n; i++) add(B(i), B(i + 1), "bottom");
+    for (let i = 1; i < n - 1; i++) add(T(i), T(i + 1), "top");
+    for (let i = 1; i < n; i++) add(B(i), T(i), "web");
+    add(B(0), T(1), "web"); add(B(n), T(n - 1), "web");
+    for (let i = 1; i < n / 2; i++) { if (type === "pratt") { add(T(i), B(i + 1), "web"); add(T(n - i), B(n - i - 1), "web"); } else { add(B(i), T(i + 1), "web"); add(B(n - i), T(n - i - 1), "web"); } }
+  }
+  const nd = 2 * nodes.length, K = Array.from({ length: nd }, () => Array(nd).fill(0)), F = Array(nd).fill(0);
+  mem.forEach(m => { const dx = nodes[m.j][0] - nodes[m.i][0], dy = nodes[m.j][1] - nodes[m.i][1], l = Math.hypot(dx, dy), c = dx / l, s = dy / l, id = [2 * m.i, 2 * m.i + 1, 2 * m.j, 2 * m.j + 1], v = [-c, -s, c, s];
+    m.l = l; m.c = c; m.s = s; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) K[id[a]][id[b]] += v[a] * v[b] / l; });
+  const loaded = []; for (let i = 1; i < n; i++) if (load === "all" || i === n / 2) { F[2 * i + 1] -= P; loaded.push(i); }
+  const fixed = [0, 1, 2 * n + 1], free = []; for (let i = 0; i < nd; i++) if (!fixed.includes(i)) free.push(i);
+  const uf = CALC.solve(free.map(i => free.map(j => K[i][j])), free.map(i => F[i])); if (!uf) return null;
+  const u = Array(nd).fill(0); free.forEach((d, i) => u[d] = uf[i]);
+  mem.forEach(m => { m.N = ((u[2 * m.j] - u[2 * m.i]) * m.c + (u[2 * m.j + 1] - u[2 * m.i + 1]) * m.s) / m.l; if (Math.abs(m.N) < 1e-9 * Math.max(1, P)) m.N = 0; });
+  const R = i => K[i].reduce((s, k, j) => s + k * u[j], 0) - F[i];
+  return { nodes, mem, loaded, RA: R(1), RB: R(2 * n + 1), maxT: Math.max(0, ...mem.map(m => m.N)), maxC: Math.min(0, ...mem.map(m => m.N)) };
+};

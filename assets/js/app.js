@@ -4,50 +4,47 @@ const pic = (name, cap, dir = IMG) => `<img class="zoom" loading="lazy" src="${d
 const fmt = (x, n = 1) => isFinite(x) ? x.toLocaleString("en", { maximumFractionDigits: n, minimumFractionDigits: 0 }) : "–";
 const INK = "#0b1f3a", TEAL = "#0b8f9c", TEALD = "#087480", GOLD = "#d99a1c", MUTED = "#566579", LINE = "#c9d3df", HOT = "#c2410c";
 
-/* ---------- small graphics drawn by code (made for this site, not taken from any paper) ---------- */
+/* ---------- illustration drawn by code (made for this site) ---------- */
 const GFX = {
-  pipeline() {
-    const box = (x, y, w, h, lines, cls = "") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" class="gb ${cls}"/>` +
-      lines.map((t, i) => `<text x="${x + w / 2}" y="${y + h / 2 + 5 + (i - (lines.length - 1) / 2) * 16}" class="${i ? "gs" : "gt"}">${t}</text>`).join("");
-    const arr = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" class="ga" marker-end="url(#ah)"/>`;
-    return `<svg viewBox="0 0 460 596" role="img" aria-label="Flow of the framework from vibration signals to damage states">
-      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${MUTED}"/></marker></defs>
-      ${box(90, 6, 280, 54, ["Bridge vibration signals", "recorded by accelerometers"])}${arr(230, 60, 230, 82)}
-      ${box(90, 84, 280, 54, ["Variational Mode Decomposition", "splits each signal into its modes"], "t")}
-      ${arr(180, 138, 120, 168)}${arr(280, 138, 340, 168)}
-      <text x="115" y="188" class="gl">FEATURE ROUTE</text><text x="345" y="188" class="gl">SIGNAL ROUTE</text>
-      ${box(10, 198, 210, 54, ["Statistical features", "taken from every mode"])}${box(240, 198, 210, 54, ["Reconstructed signals", "cleaned time series"])}
-      ${arr(115, 252, 115, 274)}${arr(345, 252, 345, 366)}
-      ${box(10, 276, 210, 70, ["Feature selection", "variance, mutual information,", "LightGBM ranking"])}${arr(115, 346, 115, 366)}
-      ${box(10, 368, 210, 54, ["FT-Transformer", "learns from the features"], "g")}${box(240, 368, 210, 54, ["CNN-MSTCN", "learns from the signal itself"], "g")}
-      ${arr(115, 422, 190, 452)}${arr(345, 422, 270, 452)}
-      ${box(110, 454, 240, 54, ["Five damage states", "healthy and four kinds of damage"], "t")}${arr(230, 508, 230, 530)}
-      ${box(70, 532, 320, 54, ["Why the model decided", "SHAP, Grad-CAM, attention weights"])}</svg>`;
-  },
-  split() {
-    const W = 460, rows = [["Recorded signal", null, INK], ["Part 1, slow", 2, TEALD], ["Part 2", 5, GOLD], ["Part 3, fast", 11, MUTED]];
-    const f = (i, t) => i === 2 ? Math.sin(2 * Math.PI * 2 * t) * Math.exp(-.25 * t) : i === 5 ? .6 * Math.sin(2 * Math.PI * 5 * t + 1) * Math.exp(-.5 * t) : .38 * Math.sin(2 * Math.PI * 11 * t + 2) * Math.exp(-.8 * t);
-    return `<svg viewBox="0 0 ${W} 300" role="img" aria-label="A signal and its three separated parts">` + rows.map(([name, k, col], r) => {
-      const y0 = 44 + r * 70, pts = Array.from({ length: 300 }, (_, i) => { const t = i / 300 * 3, y = k ? f(k, t) : f(2, t) + f(5, t) + f(11, t); return `${20 + i / 300 * (W - 40)},${(y0 - y * (k ? 24 : 15)).toFixed(1)}`; }).join(" ");
-      return `<text x="20" y="${y0 - 28}" class="gk">${name}</text><line x1="20" y1="${y0}" x2="${W - 20}" y2="${y0}" stroke="${LINE}"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.8"/>`;
-    }).join("") + `</svg>`;
+  bridge() {
+    const wave = (x0, w, y, f, ph) => `<polyline fill="none" stroke="${TEAL}" stroke-width="2" points="${Array.from({ length: 90 }, (_, i) => { const t = i / 89; return `${(x0 + t * w).toFixed(1)},${(y - 15 * Math.sin(t * f + ph) * Math.exp(-1.4 * t) - 5 * Math.sin(t * f * 2.7)).toFixed(1)}`; }).join(" ")}"/>`;
+    const sx = [190, 293, 396, 499, 602, 705, 808, 910];
+    return `<svg viewBox="0 0 1100 300" role="img" aria-label="A three-span bridge with vibration sensors">
+      <path d="M0 262H140L170 232H240L330 286H770L860 232H930L960 262H1100" fill="none" stroke="${LINE}" stroke-width="3"/>
+      <path d="M330 286H770" stroke="#9fd8de" stroke-width="5" stroke-linecap="round"/>
+      <rect x="150" y="150" width="800" height="18" rx="3" fill="${INK}"/>
+      <path d="M150 168h46l-14 62h-32zM950 168h-46l14 62h32z" fill="#33475f"/>
+      <rect x="402" y="168" width="16" height="116" fill="#33475f"/><rect x="682" y="168" width="16" height="116" fill="#33475f"/>
+      ${sx.map(x => `<line x1="${x}" y1="150" x2="${x}" y2="112" stroke="${GOLD}" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="${x}" cy="150" r="6.5" fill="${GOLD}" stroke="#fff" stroke-width="2"/>`).join("")}
+      ${wave(160, 250, 78, 46, 0)}${wave(440, 250, 78, 60, 1)}${wave(720, 250, 78, 38, 2)}
+      <text x="160" y="36" font-size="21" font-weight="700" fill="#0b1f3a">Vibration signals from the sensors</text>
+      <text x="550" y="212" text-anchor="middle" font-size="19" font-weight="600" fill="#566579">Sensors along the bridge deck</text>
+    </svg>`;
   }
 };
 
 /* ---------- render content from data.js ---------- */
+const ratio = n => RATIO[n] || 1.4;
+function strip(imgs) {
+  const it = imgs.map(i => ({ n: i[0], c: i[1], d: i[2] === "cert" ? CERT : IMG, r: ratio(i[0]) })), sum = a => a.reduce((t, x) => t + x.r, 0), W = 1116, CAP = 350;
+  let rows = [it];
+  if (it.length > 3 && (W - 10 * (it.length - 1)) / sum(it) < 230) {
+    let best = 1, bd = 1e9; for (let k = 1; k < it.length; k++) { const d = Math.abs(sum(it.slice(0, k)) - sum(it.slice(k))); if (d < bd) { bd = d; best = k; } }
+    rows = [it.slice(0, best), it.slice(best)];
+  }
+  return `<div class="strip">${rows.map(r => `<div class="srow" style="max-width:${Math.round(sum(r) * CAP + (r.length - 1) * 10)}px">${r.map(x => `<figure style="--r:${x.r}">${pic(x.n, x.c, x.d)}<figcaption>${x.c}</figcaption></figure>`).join("")}</div>`).join("")}</div>`;
+}
 function media(d) {
-  if (d.gfx) return `<div class="media contain gfx">${d.gfx.map(g => `<figure>${GFX[g[0]]()}<figcaption>${g[1]}</figcaption></figure>`).join("")}</div>`;
-  if (!d.imgs || !d.imgs.length) return "";
-  return `<div class="media ${["", "one", "two"][d.imgs.length] || ""} ${d.contain ? "contain" : ""} ${d.fit ? "fitc" : ""}">${d.imgs.map(([n, c, dir]) => pic(n, c, dir === "cert" ? CERT : IMG)).join("")}</div>`;
+  if (d.gfx) return `<div class="strip"><figure class="gfxb">${GFX[d.gfx]()}<figcaption>${d.gfxCap}</figcaption></figure></div>`;
+  return d.imgs && d.imgs.length ? strip(d.imgs) : "";
 }
 function rowCard(d, i, head) {
-  const m = media(d);
-  return `<article class="card row ${i % 2 ? "flip" : ""} rv" style="${m ? "" : "grid-template-columns:1fr"}">
-    <div class="tx">${head}
-      <ul class="clean">${d.points.map(p => `<li>${p}</li>`).join("")}</ul>
-      <div style="margin-top:16px">${chips(d.tags, "teal")}</div>
-      ${d.cert ? `<a class="more zoom" style="margin-top:14px" data-full="${CERT}${d.cert}.jpg" data-cap="${d.title}" href="${CERT}${d.cert}.jpg">${d.certLabel || "View certificate"}</a>` : ""}
-    </div>${m}</article>`;
+  return `<article class="card rowx rv">
+    <div class="rx-top"><div class="rx-head">${head}</div>
+      <div class="rx-body"><ul class="clean">${d.points.map(p => `<li>${p}</li>`).join("")}</ul>
+        <div style="margin-top:16px">${chips(d.tags, "teal")}</div>
+        ${d.cert ? `<a class="more zoom" style="margin-top:14px" data-full="${CERT}${d.cert}.jpg" data-cap="${d.title}" href="${CERT}${d.cert}.jpg">${d.certLabel || "View certificate"}</a>` : ""}
+      </div></div>${media(d)}</article>`;
 }
 $("#research-list").innerHTML = RESEARCH.map((d, i) => rowCard(d, i,
   `<div class="meta">${d.when}</div><h3>${d.title}</h3><div class="meta" style="margin-bottom:10px">${d.place}<br>${d.who}</div>
@@ -83,7 +80,7 @@ filterBar("#cert-filters", ["All", ...new Set(CERTS.map(c => c[3]))], cat => {
   $("#cert-list").innerHTML = CERTS.filter(c => cat === "All" || c[3] === cat).map(c => `<article class="card cert hover">
     <div class="ph">${pic(c[0], c[1], CERT)}</div><div class="tx"><h4>${c[1]}</h4><div class="meta">${c[2]}</div></div></article>`).join("");
 });
-$("#gallery-list").innerHTML = GALLERY.map(g => `<figure style="--r:${g[2]}">${pic(g[0], g[1])}<figcaption>${g[1]}</figcaption></figure>`).join("");
+$("#gallery-list").innerHTML = GALLERY.map(g => `<figure style="--r:${ratio(g[0])}">${pic(g[0], g[1])}<figcaption>${g[1]}</figcaption></figure>`).join("");
 /* photos and certificates: no dragging and no right-click save (a deterrent only) */
 document.addEventListener("contextmenu", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
 document.addEventListener("dragstart", e => { if (e.target.tagName === "IMG") e.preventDefault(); });
@@ -94,7 +91,7 @@ function show() {
   const id = (location.hash || "#home").slice(1), page = pages.includes(id) ? id : "home";
   $$(".page").forEach(p => p.classList.toggle("active", p.id === page));
   $$(".links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + page));
-  $(".links").classList.remove("open"); window.scrollTo(0, 0); reveal();
+  $(".links").classList.remove("open"); window.scrollTo({ top: 0, behavior: "auto" }); reveal();
   if (page === "home") frame.start(); else frame.stop();
   if (page === "research") sig.draw();
 }
@@ -104,6 +101,19 @@ $(".burger").addEventListener("click", () => $(".links").classList.toggle("open"
 /* ---------- reveal on scroll ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .06 });
 function reveal() { $$(".page.active .rv:not(.in)").forEach(n => io.observe(n)); }
+$$(".grid, .stats, .journey, .miles").forEach(g => [...g.children].forEach((c, i) => { if (c.classList.contains("rv")) c.style.transitionDelay = Math.min(i, 5) * 70 + "ms"; }));
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const el = e.target, end = +el.dataset.count, dec = +(el.dataset.dec || 0), t0 = performance.now();
+  if (still) return;
+  const tick = t => { const k = Math.min(1, (t - t0) / 1100), v = end * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec); if (k < 1) requestAnimationFrame(tick); else el.textContent = end.toFixed(dec); };
+  requestAnimationFrame(tick);
+}), { threshold: .6 });
+$$("[data-count]").forEach(n => cio.observe(n));
+const bar = $(".progress"), topBtn = $(".totop");
+window.addEventListener("scroll", () => { const h = document.documentElement, m = h.scrollHeight - h.clientHeight; bar.style.transform = `scaleX(${m > 0 ? h.scrollTop / m : 0})`; topBtn.classList.toggle("on", h.scrollTop > 700); }, { passive: true });
+topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
 /* ---------- lightbox ---------- */
 const lb = $(".lb");
@@ -124,8 +134,8 @@ const frame = (() => {
   function update() {
     cur = CALC.shearModes(Array.from({ length: N }, (_, i) => i === storey - 1 ? 1 - loss : 1));
     const rel = Math.sqrt(cur[mode - 1].lam / healthy[0].lam), ch = (Math.sqrt(cur[mode - 1].lam / healthy[mode - 1].lam) - 1) * 100;
-    $("#fread").innerHTML = `<div><b>${rel.toFixed(2)} × f₁</b><span>Frequency of mode ${mode}, where f₁ is the first frequency of the healthy frame</span></div>
-      <div class="${storey ? "hot" : ""}"><b>${storey ? ch.toFixed(1) + "%" : "0%"}</b><span>${storey ? "Change in this frequency caused by the damage" : "No damage yet. Pick a storey above."}</span></div>`;
+    $("#fread").innerHTML = `<div><b>${rel.toFixed(2)} × f₁</b><span>Frequency of mode ${mode}. Here f₁ is the frequency of mode 1 in the undamaged building.</span></div>
+      <div class="${storey ? "hot" : ""}"><b>${storey ? ch.toFixed(1) + "%" : "0%"}</b><span>${storey ? "Drop in this frequency caused by the damage" : "No damage yet. Choose a damaged storey above."}</span></div>`;
     $("#loss").disabled = !storey; $("#lossv").textContent = Math.round(loss * 100) + "%";
   }
   function draw(ts) {
@@ -181,7 +191,7 @@ const sig = (() => {
     const loss = +$("#sLoss").value / 100, noise = +$("#sNoise").value / 100, k = Math.sqrt(1 - loss), rnd = rng(11);
     $("#sLossv").textContent = Math.round(loss * 100) + "%"; $("#sNoisev").textContent = Math.round(noise * 100) + "%";
     const x = new Float64Array(n);
-    for (let i = 0; i < n; i++) { const t = i / fs; let s = 0; base.forEach((f, j) => s += amp[j] * Math.exp(-.012 * 2 * Math.PI * f * k * t) * Math.sin(2 * Math.PI * f * k * t + j)); x[i] = s + noise * .9 * Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd()); }
+    for (let i = 0; i < n; i++) { const t = i / fs; let s = 0; base.forEach((f, j) => s += amp[j] * Math.exp(-.16 * t) * Math.sin(2 * Math.PI * f * k * t + j)); x[i] = s + noise * .9 * Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd()); }
     const re = Float64Array.from(x), im = new Float64Array(n); CALC.fft(re, im);
     const n2 = 4096, wr = new Float64Array(n2), wi = new Float64Array(n2); for (let i = 0; i < n; i++) wr[i] = x[i] * (.5 - .5 * Math.cos(2 * Math.PI * i / (n - 1))); CALC.fft(wr, wi);
     const df = fs / n2, mag = Array.from({ length: n2 / 2 }, (_, i) => Math.hypot(wr[i], wi[i]) * 4 / n), lo = Math.round(.8 / df);
@@ -227,6 +237,7 @@ const S = { // svg pieces
 };
 function beam() {
   const sup = $("#bSup").value, load = $("#bLoad").value, L = Math.max(.5, val("bL")), w = load === "point" ? 0 : val("bw"), P = load === "udl" ? 0 : val("bP");
+  const mat = +$("#bMat").value; $("#bEf").style.display = mat ? "none" : ""; if (mat) $("#bE").value = mat;
   const b = val("bb"), h = val("bh"), E = val("bE"), EI = E * b * h ** 3 / 12 * 1e-6, a = +$("#ba").value / 20 * L;
   $$("#slab [data-for=udl]").forEach(e => e.style.display = load === "point" ? "none" : ""); $$("#slab [data-for=point]").forEach(e => e.style.display = load === "udl" ? "none" : "");
   $("#bav").textContent = `${fmt(a, 2)} m from the left end`;
@@ -238,7 +249,7 @@ function beam() {
     <div><b>${fmt(Math.abs(r.Mhog))} kN·m</b><span>Largest hogging moment${r.Mhog ? `, at ${fmt(r.xhog, 2)} m` : ""}</span></div>
     <div><b>${fmt(r.Vmax)} kN</b><span>Largest shear force</span></div>
     <div><b>${fmt(Math.abs(d), 2)} mm</b><span>Largest deflection, at ${fmt(r.xd, 2)} m</span></div>
-    <div><b>${Math.abs(d) > 1e-9 ? "L / " + fmt(L * 1000 / Math.abs(d), 0) : "–"}</b><span>Span to deflection ratio</span></div>
+    <div class="${Math.abs(d) > L * 4 ? "hot" : ""}"><b>${Math.abs(d) > 1e-9 ? "L / " + fmt(L * 1000 / Math.abs(d), 0) : "–"}</b><span>${Math.abs(d) > L * 4 ? "Deflection is more than the common limit of L / 250" : "Span to deflection ratio, within the common limit of L / 250"}</span></div>
     <div><b>${fmt(r.RA)} | ${fmt(r.RB)} kN</b><span>Reactions, left and right</span></div>`;
   let s = "";
   if (w) s += `<line x1="${x0}" y1="48" x2="${x1}" y2="48" stroke="${TEAL}" stroke-width="1.6"/>` + Array.from({ length: 13 }, (_, i) => S.down(x0 + i * (x1 - x0) / 12, 48, yb - 8, TEAL)).join("") + S.txt(x0 + 4, 40, `w = ${fmt(w)} kN/m`, { a: "start", c: TEALD });
@@ -247,7 +258,9 @@ function beam() {
   const sc = Math.abs(d) > 1e-9 ? 26 / Math.abs(r.dmax) : 0;
   s += `<polyline points="${r.x.map((x, i) => `${X(x).toFixed(1)},${(yb + r.v[i] * sc).toFixed(1)}`).join(" ")}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
   s += sup === "ss" ? S.pin(x0, yb + 5) + S.roller(x1, yb + 5) : sup === "cant" ? S.wall(x0, yb, -1) : sup === "prop" ? S.wall(x0, yb, -1) + S.roller(x1, yb + 5) : S.wall(x0, yb, -1) + S.wall(x1, yb, 1);
-  s += S.txt((x0 + x1) / 2, 158, `L = ${fmt(L, 2)} m`, { c: MUTED });
+  s += S.txt((x0 + x1) / 2, 160, `L = ${fmt(L, 2)} m`, { c: MUTED });
+  if (Math.abs(r.RA) > 1e-9) s += S.txt(x0 - 6, 160, `↑ ${fmt(r.RA)} kN`, { a: "start", s: 12, c: TEALD });
+  if (Math.abs(r.RB) > 1e-9) s += S.txt(x1 + 6, 160, `↑ ${fmt(r.RB)} kN`, { a: "end", s: 12, c: TEALD });
   const diagram = (y0, label, pts, maxAbs, col, fill, marks) => {
     const k = maxAbs ? 36 / maxAbs : 0, path = pts.map(([x, v], i) => `${i ? "L" : "M"}${X(x).toFixed(1)} ${(y0 + v * k).toFixed(1)}`).join("");
     return S.txt(x0, y0 - 60, label, { a: "start", s: 12, c: MUTED }) + `<path d="M${x0} ${y0}${path.replace("M", "L")}L${x1} ${y0}Z" fill="${fill}"/><path d="${path}" fill="none" stroke="${col}" stroke-width="2"/><line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y0}" stroke="${INK}" stroke-width="1.2"/>` +
@@ -275,21 +288,67 @@ function column() {
   }).join("");
 }
 function truss() {
-  const Sp = Math.max(.5, val("tS")), H = Math.max(.1, val("tH")), P = val("tP"), r = CALC.truss({ S: Sp, H, P });
-  $("#tOut").innerHTML = `<div><b>${fmt(-r.rafter)} kN</b><span>Each sloping member, compression</span></div><div><b>${fmt(r.tie)} kN</b><span>Bottom tie, tension</span></div>
-    <div><b>${fmt(r.R)} kN</b><span>Reaction at each support</span></div><div><b>${fmt(r.angle)}°</b><span>Slope of the top members</span></div>`;
-  const ax = 90, bx = 550, y = 280, hp = Math.max(36, Math.min(215, (bx - ax) * H / Sp)), cx = 320, cy = y - hp, C = "#8a5d06";
-  $("#tSvg").innerHTML = `<line x1="${ax}" y1="${y}" x2="${cx}" y2="${cy}" stroke="${C}" stroke-width="7" stroke-linecap="round"/><line x1="${cx}" y1="${cy}" x2="${bx}" y2="${y}" stroke="${C}" stroke-width="7" stroke-linecap="round"/>
-    <line x1="${ax}" y1="${y}" x2="${bx}" y2="${y}" stroke="${TEAL}" stroke-width="7" stroke-linecap="round"/>${S.pin(ax, y + 8)}${S.roller(bx, y + 8)}
-    ${[[ax, y], [bx, y], [cx, cy]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#fff" stroke="${INK}" stroke-width="3"/>`).join("")}
-    ${S.down(cx, cy - 52, cy - 9, HOT, 2.6)}${S.txt(cx + 12, cy - 38, `P = ${fmt(P)} kN`, { a: "start", c: HOT })}
-    ${S.txt((ax + cx) / 2 - 16, (y + cy) / 2 - 8, `${fmt(-r.rafter)} kN (C)`, { a: "end", c: C })}${S.txt((bx + cx) / 2 + 16, (y + cy) / 2 - 8, `${fmt(-r.rafter)} kN (C)`, { a: "start", c: C })}
-    ${S.txt(cx, y - 12, `${fmt(r.tie)} kN (T)`, { c: TEALD })}${S.txt(ax, y + 56, `${fmt(r.R)} kN ↑`, { c: MUTED })}${S.txt(bx, y + 56, `${fmt(r.R)} kN ↑`, { c: MUTED })}
-    ${S.txt(cx, 348, `Span ${fmt(Sp, 2)} m, height ${fmt(H, 2)} m. C = compression, T = tension.`, { s: 12, c: MUTED, w: 600 })}`;
+  const type = $("#tType").value, n = +$("#tN").value, L = Math.max(1, val("tS")), H = Math.max(.2, val("tH")), P = val("tP"), load = $("#tLoad").value;
+  const r = CALC.trussFE({ type, n, L, H, P, load }); if (!r) return;
+  const big = Math.max(r.maxT, -r.maxC, 1e-9), mT = r.mem.find(m => m.N === r.maxT), mC = r.mem.find(m => m.N === r.maxC), nm = { bottom: "bottom chord", top: "top chord", web: "web member" };
+  $("#tOut").innerHTML = `<div><b>${fmt(r.maxT)} kN</b><span>Largest tension${r.maxT ? ", in a " + nm[mT.kind] : ""}</span></div><div><b>${fmt(-r.maxC)} kN</b><span>Largest compression${r.maxC ? ", in a " + nm[mC.kind] : ""}</span></div>
+    <div><b>${fmt(r.RA)} | ${fmt(r.RB)} kN</b><span>Reactions, left and right</span></div><div><b>${r.mem.length} | ${r.nodes.length}</b><span>Members and joints</span></div>`;
+  const x0 = 50, x1 = 590, yb = 262, hp = Math.max(60, Math.min(175, (x1 - x0) * H / L)), X = x => x0 + x / L * (x1 - x0), Y = y => yb - y / H * hp, C = "#b45309", Z = "#9fb0c3";
+  let s = r.mem.map(m => { const a = r.nodes[m.i], b = r.nodes[m.j], col = m.N > 0 ? TEAL : m.N < 0 ? C : Z;
+    return `<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" stroke="${col}" stroke-width="${(2 + 5 * Math.abs(m.N) / big).toFixed(1)}" stroke-linecap="round" ${m.N ? "" : 'stroke-dasharray="5 5"'}/>`; }).join("");
+  s += r.mem.map(m => { if (n > 6 && m.kind === "web") return ""; const a = r.nodes[m.i], b = r.nodes[m.j], mx = (X(a[0]) + X(b[0])) / 2, my = (Y(a[1]) + Y(b[1])) / 2, dy = m.kind === "bottom" ? 15 : m.kind === "top" ? -7 : 4, t = fmt(Math.abs(m.N), 0);
+    return `<text x="${mx}" y="${my + dy}" text-anchor="middle" font-size="${n > 6 ? 9.5 : 11}" font-weight="700" fill="${m.N > 0 ? TEALD : m.N < 0 ? C : MUTED}" stroke="#fff" stroke-width="3" paint-order="stroke">${t}</text>`; }).join("");
+  s += r.nodes.map(q => `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="4.5" fill="#fff" stroke="${INK}" stroke-width="2"/>`).join("");
+  s += r.loaded.map(i => S.down(X(r.nodes[i][0]), yb + 8, yb + 40, HOT, 2.2)).join("") + S.pin(x0, yb + 6) + S.roller(x1, yb + 6);
+  s += S.txt(320, 326, `${fmt(P)} kN at ${load === "all" ? "every bottom joint" : "midspan"}. Forces in kN:`, { a: "end", s: 11.5, c: MUTED, w: 600 }) + `<line x1="330" y1="322" x2="356" y2="322" stroke="${TEAL}" stroke-width="5"/>` + S.txt(362, 326, "tension", { a: "start", s: 11.5, c: TEALD }) + `<line x1="420" y1="322" x2="446" y2="322" stroke="${C}" stroke-width="5"/>` + S.txt(452, 326, "compression", { a: "start", s: 11.5, c: C });
+  $("#tSvg").innerHTML = s;
+}
+function rc() {
+  const b = val("rb"), h = val("rh"), d = h - val("rcv"), fc = +$("#rfc").value, fy = +$("#rfy").value, Mu = val("rM"), db = +$("#rdb").value, ab = Math.PI * db * db / 4, svg = $("#rSvg");
+  const des = b > 0 && d > 0 ? CALC.rcDesign({ b, d, fc, fy, Mu }) : { ok: false };
+  if (!des.ok) { $("#rOut").innerHTML = `<div class="hot" style="grid-column:1/-1"><b>Section too small</b><span>This moment is more than the section can carry with tension steel alone. Increase the width or the depth.</span></div>`; svg.innerHTML = ""; return; }
+  const n = Math.max(2, Math.ceil(des.As / ab - 1e-9)), As = n * ab, ck = CALC.rcCheck({ b, d, fc, fy, As }), clear = (b - 100 - n * db) / (n - 1), fits = clear >= Math.max(25, db), okM = ck.phiMn >= Mu - 1e-9;
+  $("#rOut").innerHTML = `<div><b>${fmt(des.AsReq, 0)} mm²</b><span>Steel required for the moment</span></div>
+    <div><b>${fmt(des.AsMin, 0)} mm²</b><span>Minimum steel${des.AsMin > des.AsReq ? ", which governs here" : ""}</span></div>
+    <div class="${fits ? "" : "hot"}"><b>${n} Ø${db}</b><span>${fmt(As, 0)} mm² provided. ${fits ? `Clear spacing ${fmt(clear, 0)} mm` : "These bars do not fit in one layer"}</span></div>
+    <div class="${okM ? "" : "hot"}"><b>${fmt(ck.phiMn)} kN·m</b><span>Design strength φMn, ${fmt(Mu / ck.phiMn * 100, 0)}% used</span></div>
+    <div class="${ck.et >= .005 ? "" : "hot"}"><b>εt = ${ck.et.toFixed(4)}</b><span>${ck.et >= .005 ? "Tension-controlled, φ = 0.90" : ck.et >= .004 ? "Transition zone, φ = " + ck.phi.toFixed(2) : "Below 0.004, not allowed for a beam"}</span></div>
+    <div><b>a = ${fmt(ck.a)} mm</b><span>Stress block depth. Neutral axis at c = ${fmt(ck.c)} mm</span></div>`;
+  const k = Math.min(190 / b, 280 / h), bw = b * k, hh = h * k, x0 = 36 + (190 - bw) / 2, y0 = 52, yd = y0 + d * k, ya = y0 + ck.a * k, yc = y0 + ck.c * k, rb = Math.max(3.5, db * k / 2);
+  let s = S.txt(x0 + bw / 2, 24, "Section", { c: MUTED, s: 12 }) + `<rect x="${x0}" y="${y0}" width="${bw}" height="${hh}" fill="#eef3f8" stroke="${INK}" stroke-width="2"/><rect x="${x0}" y="${y0}" width="${bw}" height="${ck.a * k}" fill="rgba(11,143,156,.28)"/>
+    <line x1="${x0 - 8}" y1="${yc}" x2="${x0 + bw + 8}" y2="${yc}" stroke="${INK}" stroke-dasharray="5 4"/>`;
+  for (let i = 0; i < n; i++) s += `<circle cx="${x0 + (n > 1 ? 50 * k + rb + i * (bw - 100 * k - 2 * rb) / (n - 1) : bw / 2)}" cy="${yd}" r="${rb}" fill="${HOT}"/>`;
+  s += S.txt(x0 + bw / 2, y0 + hh + 18, `b = ${fmt(b, 0)} mm`, { s: 11.5, c: MUTED }) + S.txt(x0 + bw / 2, y0 + hh + 34, `h = ${fmt(h, 0)} mm, d = ${fmt(d, 0)} mm`, { s: 11.5, c: MUTED });
+  const xs = 330, sc = Math.min(60 / .003, 105 / ck.et);
+  s += S.txt(xs + 20, 24, "Strain", { c: MUTED, s: 12 }) + `<line x1="${xs}" y1="${y0}" x2="${xs}" y2="${yd}" stroke="${INK}" stroke-width="1.5"/><path d="M${xs} ${y0}H${xs - .003 * sc}L${xs + ck.et * sc} ${yd}H${xs}" fill="rgba(217,154,28,.2)" stroke="#8a5d06" stroke-width="1.8"/>
+    <line x1="${xs - 70}" y1="${yc}" x2="${xs + 20}" y2="${yc}" stroke="${INK}" stroke-dasharray="5 4"/>` + S.txt(xs - 74, yc + 4, "N.A.", { a: "end", s: 11, c: MUTED }) + S.txt(xs - .003 * sc / 2, y0 - 7, "0.003", { s: 11.5, c: "#8a5d06" }) + S.txt(xs + ck.et * sc / 2, yd + 16, ck.et.toFixed(4), { s: 11.5, c: "#8a5d06" });
+  const xf = 478, C = .85 * fc * ck.a * b / 1000, yC = y0 + ck.a * k / 2;
+  s += S.txt(xf + 60, 24, "Forces", { c: MUTED, s: 12 }) + `<line x1="${xf}" y1="${y0}" x2="${xf}" y2="${yd}" stroke="${INK}" stroke-width="1.5"/><rect x="${xf}" y="${y0}" width="46" height="${ck.a * k}" fill="rgba(11,143,156,.28)" stroke="${TEALD}"/>
+    <path d="M${xf + 112} ${yC}H${xf + 54}m9 -5l-9 5 9 5" fill="none" stroke="${TEALD}" stroke-width="2.4"/><path d="M${xf} ${yd}H${xf + 62}m-9 -5l9 5 -9 5" fill="none" stroke="${HOT}" stroke-width="2.4"/>
+    <path d="M${xf + 132} ${yC}V${yd}m-5 -${yd - yC}h10m-10 ${yd - yC}h10" fill="none" stroke="${MUTED}" stroke-width="1.2"/>`
+    + S.txt(xf + 56, yC - 10, `C = ${fmt(C, 0)} kN`, { a: "start", s: 11.5, c: TEALD }) + S.txt(xf + 4, yd + 18, `T = ${fmt(As * fy / 1000, 0)} kN`, { a: "start", s: 11.5, c: HOT }) + S.txt(xf + 126, (yC + yd) / 2 + 4, `${fmt(d - ck.a / 2, 0)} mm`, { a: "end", s: 11, c: MUTED });
+  svg.innerHTML = s;
+}
+function sdof() {
+  const m = Math.max(.01, val("vm")), k = Math.max(.001, val("vk")), z = Math.min(.95, Math.max(0, val("vz") / 100)), f = val("vf"), r = CALC.sdof({ m, k, zeta: z }), rr = f / r.fn, daf = CALC.daf(rr, z);
+  $("#vOut").innerHTML = `<div><b>${r.fn.toFixed(2)} Hz</b><span>Natural frequency</span></div><div><b>${r.T.toFixed(3)} s</b><span>Natural period</span></div>
+    <div class="${daf > 3 ? "hot" : ""}"><b>${isFinite(daf) ? daf.toFixed(2) : "∞"}</b><span>Dynamic amplification at ${fmt(f, 2)} Hz (ratio ${rr.toFixed(2)})</span></div><div><b>${isFinite(r.half) ? r.half.toFixed(1) : "–"}</b><span>Cycles for the amplitude to halve</span></div>`;
+  const x0 = 56, x1 = 606, tm = 10 * r.T, ya = 100, A = 58, pts = [], e1 = [], e2 = [];
+  for (let i = 0; i <= 400; i++) { const t = i / 400 * tm, e = Math.exp(-z * r.wn * t), u = e * (Math.cos(r.wd * t) + (z < 1 ? z / Math.sqrt(1 - z * z) : 0) * Math.sin(r.wd * t)), x = x0 + i / 400 * (x1 - x0); pts.push(`${x.toFixed(1)},${(ya - u * A).toFixed(1)}`); e1.push(`${x.toFixed(1)},${(ya - e * A).toFixed(1)}`); e2.push(`${x.toFixed(1)},${(ya + e * A).toFixed(1)}`); }
+  let s = S.txt(x0, 22, "Free vibration after a push: displacement ÷ initial displacement", { a: "start", s: 12, c: MUTED }) + `<line x1="${x0}" y1="${ya}" x2="${x1}" y2="${ya}" stroke="${LINE}"/><polyline points="${e1.join(" ")}" fill="none" stroke="${GOLD}" stroke-dasharray="5 4"/><polyline points="${e2.join(" ")}" fill="none" stroke="${GOLD}" stroke-dasharray="5 4"/><polyline points="${pts.join(" ")}" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  [0, .5, 1].forEach(q => s += S.txt(x0 + q * (x1 - x0), 180, (q * tm).toFixed(2) + (q === 1 ? " s" : ""), { a: q === 1 ? "end" : q ? "middle" : "start", s: 11, c: MUTED, w: 600 }));
+  const yb = 386, hh = 150, peak = z > 0 ? 1 / (2 * z * Math.sqrt(1 - z * z)) : 99, ym = Math.min(12, Math.max(3, Math.ceil(peak * 1.15))), XX = q => x0 + q / 3 * (x1 - x0), YY = v => yb - Math.min(v, ym) / ym * hh, c2 = [];
+  for (let i = 0; i <= 300; i++) { const q = i / 100; c2.push(`${XX(q).toFixed(1)},${YY(CALC.daf(q, z)).toFixed(1)}`); }
+  s += S.txt(x0, 222, "Dynamic amplification against forcing frequency ÷ natural frequency", { a: "start", s: 12, c: MUTED }) + `<line x1="${x0}" y1="${yb}" x2="${x1}" y2="${yb}" stroke="${INK}" stroke-width="1.2"/><line x1="${x0}" y1="${YY(1)}" x2="${x1}" y2="${YY(1)}" stroke="${LINE}" stroke-dasharray="4 4"/><line x1="${XX(1)}" y1="${yb}" x2="${XX(1)}" y2="${yb - hh}" stroke="${LINE}" stroke-dasharray="4 4"/>
+    <path d="M${x0} ${yb}L${c2.join("L")}L${x1} ${yb}Z" fill="rgba(11,143,156,.14)"/><polyline points="${c2.join(" ")}" fill="none" stroke="${TEALD}" stroke-width="2"/>`;
+  [0, 1, 2, 3].forEach(q => s += S.txt(XX(q), yb + 16, q, { s: 11, c: MUTED, w: 600, a: q === 3 ? "end" : q ? "middle" : "start" }));
+  s += S.txt(x0 - 8, YY(1) + 4, "1", { a: "end", s: 11, c: MUTED, w: 600 }) + S.txt(x0 - 8, yb - hh + 4, ym, { a: "end", s: 11, c: MUTED, w: 600 });
+  if (rr <= 3) s += `<circle cx="${XX(rr)}" cy="${YY(daf)}" r="5.5" fill="${HOT}" stroke="#fff" stroke-width="2"/>` + S.txt(Math.max(x0 + 40, Math.min(x1 - 40, XX(rr))), YY(daf) - 11, isFinite(daf) ? daf.toFixed(2) : "∞", { c: HOT, s: 12 });
+  $("#vSvg").innerHTML = s;
 }
 $$("#slab [data-p=beam] input, #slab [data-p=beam] select").forEach(i => i.addEventListener("input", beam));
 $$("#slab [data-p=column] input, #slab [data-p=column] select").forEach(i => i.addEventListener("input", column));
-$$("#slab [data-p=truss] input").forEach(i => i.addEventListener("input", truss));
-beam(); column(); truss();
+[["truss", truss], ["rc", rc], ["sdof", sdof]].forEach(([p, fn]) => $$(`#slab [data-p=${p}] input, #slab [data-p=${p}] select`).forEach(i => i.addEventListener("input", fn)));
+beam(); column(); truss(); rc(); sdof();
 
 show();

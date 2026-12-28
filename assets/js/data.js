@@ -9,13 +9,12 @@ const RESEARCH = [
     who: "Supervisor: Dr. Ayan Sadhu",
     topic: "Evaluation of progressive damage in structures under natural hazard",
     points: [
-      "Worked in the SCC Laboratory under Dr. Ayan Sadhu on vibration-based monitoring of structures.",
-      "Applied signal decomposition methods to separate sudden jumps and noise from the measured response of a structure.",
-      "Identified modal properties (natural frequencies, mode shapes and damping) from the cleaned signals.",
-      "Tested the approach on a numerical model, on shake-table data of a six-storey frame, and on field data.",
+      "Worked on vibration-based structural health monitoring in the SCC Laboratory under Dr. Ayan Sadhu.",
+      "Applied signal processing methods to vibration measurements of structures.",
+      "Worked with numerical, laboratory and field data.",
       "First-author conference abstract submitted to SPIE Smart Structures + NDE 2027."
     ],
-    tags: ["MATLAB", "Signal decomposition", "Modal identification", "Shake-table data", "Experimental testing"],
+    tags: ["MATLAB", "Signal processing", "Vibration data", "Experimental data"],
     imgs: [["mitacs-lab", "In the Smart Cities and Communities Laboratory at Western University"], ["western-uc", "Western University, London, Ontario"]]
   },
   {
@@ -23,17 +22,16 @@ const RESEARCH = [
     place: "NUST, Military College of Engineering, Risalpur",
     when: "August 2025 to May 2026",
     who: "Supervisor: Dr. Muhammad Shahid Siddique",
-    topic: "Vibration data, signal processing, machine learning and deep learning for bridge damage classification",
+    topic: "Vibration-based damage classification of a bridge using signal processing, machine learning and deep learning",
     points: [
-      "Used acceleration records from the open Z-24 bridge benchmark to classify five damage states of the bridge.",
-      "Split each signal into its modes with Variational Mode Decomposition, so that the damage-sensitive part is kept and the noise is reduced.",
-      "Feature route: statistical features from the modes, reduced by variance, mutual information and LightGBM selection, then classified by a Feature Tokenizer Transformer.",
-      "Signal route: the reconstructed signals go straight into a multi-scale temporal convolutional network with attention, which learns its own features.",
-      "Compared the two routes on accuracy and computing time, and explained their decisions with SHAP, Grad-CAM and attention weights.",
+      "Worked with vibration data from an open benchmark bridge to classify its damage states.",
+      "Applied signal processing to prepare the measured signals for analysis.",
+      "Developed and compared machine learning and deep learning models for damage classification.",
+      "Studied how the models reach their decisions, so that the results can be explained.",
       "The journal paper from this work has been submitted."
     ],
-    tags: ["Python", "MATLAB", "Vibration data", "Signal processing", "Machine learning", "Deep learning", "Explainable AI"],
-    gfx: [["pipeline", "How the framework works. Diagram drawn for this site."], ["split", "The idea of decomposition, shown on a made-up signal."]]
+    tags: ["Python", "MATLAB", "Vibration data", "Signal processing", "Machine learning", "Deep learning"],
+    gfx: "bridge", gfxCap: "Illustration: sensors on a bridge record its vibration, and the signals are used to classify damage."
   },
   {
     title: "REYES Research Programme",
@@ -48,7 +46,6 @@ const RESEARCH = [
       "Completed the programme and received the certificate of participation."
     ],
     tags: ["Project management", "AI in construction", "Literature review"],
-    contain: true,
     imgs: [["reyes", "Certificate of participation, REYES, University of California, Berkeley", "cert"]]
   }
 ];
@@ -71,60 +68,60 @@ const INTERESTS = ["Structural health monitoring", "Vibration-based damage detec
 const EXPERIENCE = [
   {
     org: "Water and Power Development Authority (WAPDA)", city: "Lahore, Mangla and Tarbela", when: "July to September 2025", role: "Civil Engineering Intern, summer internship programme",
-    text: "A rotation through the departments that plan, contract and monitor Pakistan's largest dams, followed by field visits to Mangla and Tarbela.",
+    text: "A summer internship with Pakistan's national water and power authority. It began with a rotation through the head-office departments in Lahore and ended with field visits to the Mangla and Tarbela dams.",
     points: [
-      "Rotated through Coordination and Monitoring, the Central Contract Cell, Hydro Planning and Hydro Resource Management.",
-      "At Mangla and Tarbela, studied dam safety, seepage and hydrological monitoring, spillway operation and the powerhouses.",
-      "Followed how a hydropower project moves from planning and contracts to operation and surveillance.",
-      "Wrote a technical report on water resource management and efficiency."
+      "Worked in four departments in turn: Coordination and Monitoring, the Central Contract Cell, Hydro Planning and Hydro Resource Management.",
+      "Learned how a hydropower project is planned, how its contracts are prepared and managed, and how its progress is monitored.",
+      "Studied dam safety during the field visits, including seepage and hydrological monitoring, spillway operation and the working of the powerhouses.",
+      "Prepared a technical report on water resource management and efficiency at the end of the internship."
     ],
     tags: ["Dam safety", "Hydropower", "Contract management", "Technical reporting"],
     imgs: [["wapda-1", "The dome of WAPDA House, Lahore"], ["wapda-salman", "At the spillway of Tarbela Dam"], ["wapda-spillway", "A spillway releasing water at Tarbela Dam"], ["wapda-turbine", "Turbine shaft of a generating unit in the Tarbela powerhouse"]]
   },
   {
     org: "Defence Housing Authority (DHA)", city: "Lahore", when: "June to July 2025", role: "Civil Engineering Intern, four weeks",
-    text: "Site supervision and planning on a mosque project in IVY Green, Sector Z, Phase 8.",
+    text: "A four-week internship on the construction of a mosque in IVY Green, Sector Z, Phase 8, which combined site supervision with project planning.",
     points: [
-      "Read the architectural and structural drawings and checked the work on site against them.",
-      "Followed excavation, backfilling, compaction, steel fixing and bar bending from start to inspection.",
-      "Built and updated the Primavera P6 schedule of the mosque and reported progress.",
-      "Worked through the bar bending schedule and assisted with quality checks."
+      "Studied the architectural and structural drawings of the project and checked the work on site against them.",
+      "Supervised excavation, backfilling and compaction, and followed steel fixing and bar bending through to inspection.",
+      "Prepared the construction schedule of the mosque in Primavera P6 and updated it to report progress.",
+      "Worked with the bar bending schedule and assisted the site team with quality checks."
     ],
     tags: ["Site supervision", "Primavera P6", "Bar bending schedule", "Quality control"],
     imgs: [["dhal-1", "Column reinforcement cages ready for formwork"], ["dhal-2", "A column starter at the mosque site"], ["dhal-3", "Circular reinforcement cages"], ["dhal-4", "Column ties and lap splices"]]
   },
   {
     org: "Capstone Builders and Engineers (Pvt.) Ltd.", city: "Lahore", when: "June 2025", role: "Civil Engineering Intern, two weeks",
-    text: "Drafting, measurements and quantities for building works in a contractor's office.",
+    text: "A two-week internship in a contractor's office, working on drawings, measurements and quantities for building projects.",
     points: [
-      "Read structural and architectural drawings, and drafted building plans in AutoCAD, including the layout of an indoor games complex with a multi-purpose hall, changing rooms and a reception.",
-      "Took site measurements and assisted with layout marking and levelling.",
-      "Worked out concrete quantities by hand and supported the bill of quantities.",
-      "Kept daily task records for project reporting."
+      "Read structural and architectural drawings and drafted building plans in AutoCAD, including the layout of an indoor games complex with a multi-purpose hall, changing rooms and a reception.",
+      "Took measurements on site and assisted with layout marking and levelling.",
+      "Calculated concrete quantities by hand and helped to prepare the bill of quantities.",
+      "Maintained daily task records for project reporting."
     ],
     tags: ["AutoCAD drafting", "Quantity take-off", "BOQ", "Layout"],
     imgs: [["cap-indoor", "Indoor games complex with a multi-purpose hall, drafted in AutoCAD"], ["capstone-1", "Layout marked on site before excavation"], ["capstone-2", "Setting out with flags and lime lines"]]
   },
   {
     org: "Defence Housing Authority (DHA)", city: "Multan", when: "July to September 2024", role: "Civil Engineering Intern, Development Branch",
-    text: "Eight weeks across three sectors: roads, water supply and a sports complex.",
+    text: "An eight-week internship in the Development Branch, with work in three sectors that covered roads, water supply and a sports complex.",
     points: [
-      "Sector U: road patchwork, including backfilling, reinforced concrete work and asphalt laying.",
-      "Sector V: flow, loop and pressure tests on the water supply network.",
-      "Sector R: formwork and concrete for the seating steps of the sports complex.",
-      "Observed field density tests, drafted drawings in AutoCAD, and prepared quantities, a bill of quantities and bar bending schedules in Excel and PlanSwift."
+      "In Sector U, followed road patchwork from backfilling and reinforced concrete work to the laying of asphalt.",
+      "In Sector V, took part in flow, loop and pressure tests on the water supply network.",
+      "In Sector R, followed the formwork and concreting of the seating steps of the sports complex.",
+      "Observed field density tests, drafted drawings in AutoCAD, and prepared quantities, a bill of quantities and bar bending schedules using Excel and PlanSwift."
     ],
     tags: ["Roads", "Water network testing", "Formwork", "AutoCAD", "PlanSwift"],
     imgs: [["dham-1", "Formwork for the seating steps of the sports complex"], ["dham-2", "Field density test by the sand cone method"], ["dham-3", "Asphalt patch before compaction"], ["dham-4", "Reinforcement at the base of the seating structure"]]
   },
   {
     org: "Bahria Town (Bahria Enclave)", city: "Islamabad", when: "June 2024", role: "Civil Engineering Intern, Building Department",
-    text: "My first month on a building site, following concrete work from formwork to curing.",
+    text: "An internship in the Building Department and my first experience of a building site, where I followed concrete work from formwork to curing.",
     points: [
-      "Assisted on slabs, walls, waterproofing and staircases.",
-      "Followed formwork, reinforcement fixing, concrete pouring and curing in sequence.",
-      "Saw concrete cylinders cast and sent for strength testing.",
-      "Supported masonry, plastering and day-to-day site management."
+      "Assisted the site team on slabs, walls, waterproofing and staircases.",
+      "Followed each stage of concrete work in order: formwork, fixing of reinforcement, pouring and curing.",
+      "Observed the casting of concrete cylinders and their dispatch for strength testing.",
+      "Supported masonry and plastering works and day-to-day site management."
     ],
     tags: ["Concrete works", "Formwork", "Reinforcement", "Masonry"],
     imgs: [["bahria-1", "Pumping concrete into a slab"], ["bahria-2", "Slab reinforcement before the pour"], ["bahria-3", "Staircase formwork"], ["bahria-4", "Concrete cylinders for strength testing"]]
@@ -144,7 +141,7 @@ const FEATURED = [
       "Schedules taken from the model for doors, windows, foundations, columns and beams, with concrete volumes."
     ],
     tags: ["Revit architecture", "Revit structure", "Reinforcement detailing", "Schedules and quantities", "Rendering"],
-    imgs: [["cace-exterior", "Rendered exterior view of the house"], ["cace-3d", "The whole plot in 3D"], ["cace-frame", "The reinforced concrete frame with its footings"], ["cace-elev", "North and south elevations"]]
+    imgs: [["cace-exterior", "Rendered exterior view of the house"], ["cace-3d", "The whole plot in 3D"], ["cace-interior", "Rendered interior view of the living area"], ["cace-elev", "North and south elevations"]]
   },
   {
     title: "M5 Multan to Sukkur Motorway: project plan", tool: "Primavera P6", when: "December 2024", badge: ["Group of five", "done"],
@@ -210,6 +207,7 @@ const AWARDS = [
 ];
 
 const CERTS = [
+  ["pec-card", "Registered Engineer card", "Pakistan Engineering Council · December 2026", "Licences"],
   ["mitacs", "Mitacs Globalink Research Internship", "Mitacs, Canada · 2026", "Research"],
   ["reyes", "REYES research programme", "University of California, Berkeley · October 2025", "Research"],
   ["asce-member", "Student Member, ASCE", "American Society of Civil Engineers · September 2024", "Memberships"],
@@ -234,30 +232,36 @@ const CERTS = [
   ["flood", "Flood Response Heroes", "Alkhidmat Foundation Pakistan · 2025", "Service"]
 ];
 
-/* name, caption, width divided by height (used to lay the photos out in even rows) */
 const GALLERY = [
-  ["gcu-tower", "The clock tower of Government College University, Lahore", 0.781],
-  ["niagara-falls", "Niagara Falls lit at night", 0.760],
-  ["mce-gate", "Military College of Engineering, Risalpur", 1.581],
-  ["toronto-aerial", "Toronto from above", 1.778],
-  ["wapda-salman", "At the spillway of Tarbela Dam", 1.333],
-  ["niagara-bridge", "The arch bridge at Niagara Falls, on the border of Canada and the United States", 1.778],
-  ["grad-toss", "Graduation day at the Military College of Engineering", 1.500],
-  ["western-campus", "Western University, London, Ontario", 0.750],
-  ["wapda-spillway", "A spillway in operation, Tarbela Dam", 1.333],
-  ["salman-toronto", "Nathan Phillips Square, Toronto", 1.333],
-  ["fatimid-team", "Blood Donation Camp 2026 with the Fatimid Foundation", 1.727],
-  ["bridge-night", "The arch bridge over the Niagara River at night", 0.562],
-  ["wapda-dam", "Tarbela Dam from the hills", 0.750],
-  ["toronto-night", "The Toronto skyline across the water", 0.800],
-  ["bridges", "Popsicle-stick bridges at the ASCE Bridge Design Competition", 1.333],
-  ["london-river", "Autumn on the river, London, Ontario", 0.562],
-  ["gcu-salman", "At Government College University, Lahore", 0.750],
-  ["toronto-sunset", "Sunset over the lake shore", 0.562],
-  ["wapda-1", "The dome of WAPDA House, Lahore", 1.510],
-  ["autumn", "Autumn colours in Ontario", 0.562],
-  ["grad-degree", "Receiving my degree at the convocation", 1.501],
-  ["towers", "Glass towers, downtown Toronto", 0.562],
-  ["wapda-turbine", "Inside the powerhouse at Tarbela", 0.750],
-  ["toronto-sign", "Toronto City Hall at night", 0.800]
+  ["gcu-tower", "The clock tower of Government College University, Lahore"],
+  ["toronto-aerial", "Toronto from above"],
+  ["mce-gate", "Military College of Engineering, Risalpur"],
+  ["niagara-bridge", "The arch bridge at Niagara Falls, on the border of Canada and the United States"],
+  ["wapda-salman", "At the spillway of Tarbela Dam"],
+  ["western-uc", "University College, Western University"],
+  ["grad-toss", "Graduation day at the Military College of Engineering"],
+  ["western-campus", "Western University, London, Ontario"],
+  ["wapda-spillway", "A spillway in operation, Tarbela Dam"],
+  ["niagara-falls", "Niagara Falls lit at night"],
+  ["wapda-powerhouse", "Mangla Dam and its powerhouse"],
+  ["salman-toronto", "Nathan Phillips Square, Toronto"],
+  ["wapda-house", "WAPDA House, Lahore"],
+  ["bridge-night", "The arch bridge over the Niagara River at night"],
+  ["wapda-dam", "Tarbela Dam from the hills"],
+  ["cn-tower", "The CN Tower from the railway platform, Toronto"],
+  ["bridges", "Popsicle-stick bridges at the ASCE Bridge Design Competition"],
+  ["london-river", "Autumn on the river, London, Ontario"],
+  ["wapda-gates", "Gate structure at Mangla Dam"],
+  ["toronto-night", "The Toronto skyline across the water"],
+  ["wapda-1", "The dome of WAPDA House, Lahore"],
+  ["waffle-slab", "A concrete waffle slab ceiling, Ontario"],
+  ["dhal-1", "Column reinforcement on site, DHA Lahore"],
+  ["toronto-sunset", "Sunset over the lake shore"],
+  ["wapda-turbine", "Inside the powerhouse at Tarbela"],
+  ["autumn", "Autumn colours in Ontario"],
+  ["towers", "Glass towers, downtown Toronto"],
+  ["toronto-sign", "Toronto City Hall at night"]
 ];
+
+/* width divided by height of every picture, used to lay photos out in even rows without cropping (made by a script) */
+const RATIO = {"autumn": 0.562, "bahria-1": 1.333, "bahria-2": 0.75, "bahria-3": 0.75, "bahria-4": 0.75, "bridge-night": 0.562, "bridges": 1.333, "cace-3d": 2.086, "cace-elev": 1.333, "cace-exterior": 2.83, "cace-interior": 1.976, "cap-indoor": 1.9, "capstone-1": 1.333, "capstone-2": 1.333, "capstone-3": 0.75, "cn-tower": 0.562, "dhal-1": 1.333, "dhal-2": 0.75, "dhal-3": 1.333, "dhal-4": 0.75, "dhal-5": 1.414, "dham-1": 1.333, "dham-2": 0.762, "dham-3": 0.762, "dham-4": 1.333, "fatimid-camp": 1.778, "fatimid-team": 1.727, "gcu-salman": 0.75, "gcu-tower": 0.781, "grad-degree": 1.501, "grad-portrait": 0.667, "grad-toss": 1.5, "london-river": 0.562, "m5-cpm": 2.105, "m5-model": 1.444, "m5-resources": 1.6, "m5-wbs": 1.333, "mce-gate": 1.581, "mitacs-lab": 1.778, "niagara-bridge": 1.778, "niagara-falls": 0.76, "prefect": 2.083, "profile": 0.823, "salman-toronto": 1.333, "toronto-aerial": 1.778, "toronto-night": 0.8, "toronto-sign": 0.8, "toronto-sunset": 0.562, "towers": 0.562, "waffle-slab": 0.562, "wapda-1": 1.51, "wapda-dam": 0.75, "wapda-gates": 0.75, "wapda-house": 0.75, "wapda-powerhouse": 0.75, "wapda-salman": 1.333, "wapda-spillway": 1.333, "wapda-turbine": 0.75, "western-campus": 0.75, "western-uc": 0.562, "asce-bridge": 1.47, "asce-card": 2.583, "asce-member": 1.313, "autocad": 1.381, "bahria": 0.698, "capstone": 0.702, "dha-lahore": 1.399, "dha-multan": 1.288, "fatimid": 1.305, "flood": 0.78, "kaggle": 1.671, "leadership": 1.292, "matlab-onramp": 1.567, "mitacs": 1.28, "pec-card": 1.663, "planswift": 1.408, "pm101": 1.434, "revit": 1.415, "reyes": 1.335, "ric": 1.445, "transport": 1.453, "tsp": 1.548, "wapda": 1.406};

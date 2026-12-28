@@ -49,8 +49,6 @@ function rowCard(d, i, head) {
 $("#research-list").innerHTML = RESEARCH.map((d, i) => rowCard(d, i,
   `<div class="meta">${d.when}</div><h3>${d.title}</h3><div class="meta" style="margin-bottom:10px">${d.place}<br>${d.who}</div>
    <p><b>Topic:</b> ${d.topic}</p>`)).join("");
-$("#pub-list").innerHTML = PUBS.map(p => `<div class="card pub rv"><span class="badge ${p.cls}">${p.status}</span>
-  <h4 style="margin-top:10px">${p.title}</h4><div class="meta">${p.role} · ${p.venue}</div></div>`).join("");
 $("#interest-list").innerHTML = INTERESTS.map(t => `<span class="chip teal">${t}</span>`).join("");
 $("#exp-list").innerHTML = EXPERIENCE.map((d, i) => rowCard(d, i,
   `<div class="meta">${d.when} · ${d.city}</div><h3>${d.org}</h3><div class="meta" style="margin-bottom:10px">${d.role}</div><p>${d.text}</p>`)).join("");

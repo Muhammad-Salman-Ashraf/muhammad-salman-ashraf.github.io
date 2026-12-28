@@ -11,8 +11,7 @@ const RESEARCH = [
     points: [
       "Worked on vibration-based structural health monitoring in the SCC Laboratory under Dr. Ayan Sadhu.",
       "Applied signal processing methods to vibration measurements of structures.",
-      "Worked with numerical, laboratory and field data.",
-      "First-author conference abstract submitted to SPIE Smart Structures + NDE 2027."
+      "Worked with numerical, laboratory and field data."
     ],
     tags: ["MATLAB", "Signal processing", "Vibration data", "Experimental data"],
     imgs: [["mitacs-lab", "In the Smart Cities and Communities Laboratory at Western University"], ["western-uc", "Western University, London, Ontario"]]
@@ -27,8 +26,7 @@ const RESEARCH = [
       "Worked with vibration data from an open benchmark bridge to classify its damage states.",
       "Applied signal processing to prepare the measured signals for analysis.",
       "Developed and compared machine learning and deep learning models for damage classification.",
-      "Studied how the models reach their decisions, so that the results can be explained.",
-      "The journal paper from this work has been submitted."
+      "Studied how the models reach their decisions, so that the results can be explained."
     ],
     tags: ["Python", "MATLAB", "Vibration data", "Signal processing", "Machine learning", "Deep learning"],
     gfx: "bridge", gfxCap: "Illustration: sensors on a bridge record its vibration, and the signals are used to classify damage."
@@ -47,17 +45,6 @@ const RESEARCH = [
     ],
     tags: ["Project management", "AI in construction", "Literature review"],
     imgs: [["reyes", "Certificate of participation, REYES, University of California, Berkeley", "cert"]]
-  }
-];
-
-const PUBS = [
-  {
-    title: "Vibration-Based Bridge Damage Classification Using Variational Mode Decomposition and Complementary Deep Learning Architectures with Interpretability Analysis",
-    role: "First author", venue: "Data-Centric Engineering (Cambridge University Press)", status: "Submitted", cls: "review"
-  },
-  {
-    title: "Adaptive Decomposition of Nonstationary Signals Using Successive Jump and Mode Decomposition",
-    role: "First author", venue: "Health Monitoring of Structural and Biological Systems XXI, SPIE Smart Structures + Nondestructive Evaluation 2027", status: "Abstract submitted", cls: "review"
   }
 ];
 
